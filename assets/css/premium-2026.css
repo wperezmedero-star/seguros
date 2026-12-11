@@ -1,0 +1,76 @@
+/* ══════════════════════════════════════════════════════════════════
+   Premium 2026 · 11/12/2026
+   1. Temporada de salud (inscripción abierta hasta el 15 de enero)
+   2. Franja de confianza con licencia verificable
+   3. Opiniones de clientes (oculta hasta tener opiniones reales)
+   4. Barra inferior del teléfono ordenada (botones en fila + franja sólida)
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── 1. Temporada de salud ───────────────────────────────────────── */
+html:not(.temporada-salud) .solo-temporada{display:none!important}
+.temporada-salud .fuera-temporada{display:none!important}
+.temporada-salud body[data-modo="autorizado"] .fuera-temporada-si-autorizado{display:none!important}
+
+.temporada-hero__eyebrow{display:flex;align-items:center;gap:.6rem;color:#E2C474}
+.temporada-hero__eyebrow::before{display:none}
+.temporada-hero__punto{position:relative;flex:none;width:9px;height:9px;border-radius:50%;background:#2FBF87;box-shadow:0 0 0 0 rgba(47,191,135,.55);animation:temporadaLatido 2.6s ease-out infinite}
+@keyframes temporadaLatido{0%{box-shadow:0 0 0 0 rgba(47,191,135,.5)}70%{box-shadow:0 0 0 10px rgba(47,191,135,0)}100%{box-shadow:0 0 0 0 rgba(47,191,135,0)}}
+.temporada-hero .hero-h1{display:block}
+.growth-hero-copy .temporada-hero__eyebrow{display:flex}
+.temporada-hero__nota{margin-top:1.1rem;max-width:56ch;font-size:.8125rem;line-height:1.6;color:#A9B7C9;border-left:2px solid rgba(212,175,55,.45);padding-left:.85rem}
+
+/* ── 2. Franja de confianza ──────────────────────────────────────── */
+.confianza{position:relative;padding:0 0 3rem;background:#0A192F}
+.confianza__lista{list-style:none;margin:0;padding:1.1rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.25fr);gap:.4rem;
+  border:1px solid rgba(212,175,55,.28);border-radius:18px;background:rgba(255,255,255,.025)}
+.confianza__lista li{display:flex;align-items:center;gap:.8rem;padding:.65rem .8rem;border-radius:12px;min-width:0}
+.confianza__lista li+li{border-left:1px solid rgba(255,255,255,.07)}
+.confianza__ico{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#E2C474;border:1px solid rgba(212,175,55,.4);background:rgba(212,175,55,.08)}
+.confianza__lista b{display:block;font-size:.9rem;font-weight:600;color:#F8F9FA;line-height:1.3}
+.confianza__lista small{display:block;margin-top:.15rem;font-size:.78rem;line-height:1.45;color:#A9B7C9}
+.confianza__verificar{flex-direction:column;align-items:flex-start!important;justify-content:center;gap:.2rem!important}
+.confianza__verificar a{font-size:.9rem;font-weight:600;line-height:1.35;color:#E2C474;text-decoration:underline;text-decoration-color:rgba(226,196,116,.45);text-underline-offset:3px;transition:color .25s,text-decoration-color .25s}
+.confianza__verificar a:hover,.confianza__verificar a:focus-visible{color:#F6E3A6;text-decoration-color:#F6E3A6}
+@media(max-width:1080px){
+  .confianza__lista{grid-template-columns:1fr 1fr}
+  .confianza__lista li+li{border-left:0}
+  .confianza__lista li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.07)}
+}
+@media(max-width:560px){
+  .confianza{padding-bottom:2.25rem}
+  .confianza__lista{grid-template-columns:1fr;padding:.6rem}
+  .confianza__lista li:nth-child(n+2){border-top:1px solid rgba(255,255,255,.07)}
+}
+
+/* ── 3. Opiniones (la sección lleva «hidden» hasta que existan opiniones reales) ── */
+.opiniones[hidden]{display:none!important}
+.opiniones__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;margin-top:2rem}
+.opinion{margin:0;padding:1.5rem;border:1px solid rgba(212,175,55,.25);border-radius:18px;background:rgba(255,255,255,.03)}
+.opinion blockquote{margin:0;font:400 1.1rem/1.55 Fraunces,Georgia,serif;color:#F3EBD3}
+.opinion figcaption{margin-top:1rem;font-size:.85rem;color:#A9B7C9}
+
+/* ── 4. Barra inferior del teléfono ──────────────────────────────── */
+@media(max-width:760px){
+  /* Asistente y WhatsApp en fila, a la derecha de la barra dorada */
+  .fabs{flex-direction:row-reverse;align-items:center;gap:.6rem}
+  .life-sticky-cta{right:calc(var(--fab-edge) + var(--fab-size) * 2 + .6rem + 12px)}
+  /* Franja sólida detrás de los botones: el contenido no se asoma entre ellos */
+  .life-sticky-cta::before{
+    content:"";position:absolute;z-index:-1;pointer-events:none;
+    left:-100vw;right:-100vw;top:-12px;
+    bottom:calc(-1 * (var(--fab-bottom) + (var(--fab-size) - var(--cta-h)) / 2) - 40px);
+    background:linear-gradient(180deg,rgba(10,25,47,.97),#0A192F 35%);
+    border-top:1px solid rgba(212,175,55,.22);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)
+  }
+  .life-sticky-cta .btn{justify-content:center;gap:.6rem}
+  /* El panel del asistente abre justo encima de la fila */
+  .bot{bottom:calc(clamp(1rem,3vw,1.75rem) + 74px)}
+}
+@media(max-width:480px){
+  .bot{bottom:calc(1.25rem + env(safe-area-inset-bottom,0px) + 62px)}
+  .life-sticky-cta .btn{font-size:.86rem;padding-inline:.85rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .temporada-hero__punto{animation:none}
+}
