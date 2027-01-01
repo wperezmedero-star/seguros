@@ -1,0 +1,74 @@
+/* ══ Portada 2027 · escena familiar a pantalla completa + cita con día y hora ══ */
+.pag-inicio .hero--portada{position:relative;isolation:isolate;overflow:hidden;background:#0A192F;min-height:min(860px,94svh);padding:8.5rem 0 4.5rem;display:flex;align-items:center}
+.pag-inicio .hero--portada .hero__grid{display:block;position:relative;z-index:1}
+.portada{position:absolute;inset:0;z-index:0;overflow:hidden}
+.portada img,.portada video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%}
+.portada video{opacity:0;transition:opacity .9s ease}
+.portada.is-playing video{opacity:1}
+.portada__velo{position:absolute;inset:0;background:
+  linear-gradient(90deg,#0A192F 0%,rgba(10,25,47,.94) 26%,rgba(10,25,47,.62) 46%,rgba(10,25,47,.08) 68%,rgba(10,25,47,0) 100%),
+  linear-gradient(180deg,rgba(10,25,47,.82) 0%,rgba(10,25,47,0) 20%,rgba(10,25,47,0) 76%,#0A192F 100%)}
+.hero--portada .growth-hero-copy{max-width:35rem}
+.hero--portada .growth-hero-copy .hero-h1{font-size:clamp(2.9rem,5.6vw,5rem);max-width:11ch}
+.hero--portada .growth-hero-copy .hero__sub{color:#E3E8EF;font-size:1.125rem;line-height:1.65;max-width:36ch;margin-top:1.35rem}
+.hero--portada .growth-hero-copy .hero__actions{margin-top:1.9rem}
+.hero--portada .btn--ghost{background:rgba(10,25,47,.55);border-color:rgba(248,249,250,.5)}
+.portada-firma{display:flex;align-items:center;gap:.85rem;margin-top:1.75rem}
+.portada-firma img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #D4AF37;flex:none}
+.portada-firma b{display:block;font-size:1rem;line-height:1.35;color:#F8F9FA}
+.portada-firma span{display:block;font-size:.875rem;line-height:1.5;color:#CBD5E2}
+.portada-enlaces{display:flex;flex-wrap:wrap;gap:.25rem 1.6rem;margin-top:.9rem}
+.portada-enlaces a{display:inline-flex;align-items:center;min-height:44px;font-size:.9375rem;font-weight:600;color:#E9CF8A;text-decoration:underline;text-decoration-color:rgba(233,207,138,.5);text-underline-offset:5px}
+.portada-enlaces a:hover{color:#F6E3A6}
+.hero--portada .temporada-hero__nota,.hero--portada .cta-life-trust{color:#C2CDDB;margin-top:1.2rem}
+.portada__pie{position:absolute;z-index:2;right:clamp(1rem,3vw,2.5rem);bottom:1.1rem;display:flex;align-items:center;gap:.75rem;font-size:.75rem;color:#DCE3EC}
+.portada__pausa{width:44px;height:44px;border-radius:50%;border:1px solid rgba(248,249,250,.55);background:rgba(10,25,47,.6);color:#fff;display:grid;place-items:center;cursor:pointer}
+.portada__pausa[hidden]{display:none}
+.confianza{padding-top:1.5rem}
+
+@media(max-width:1100px) and (min-width:761px){
+  .portada img,.portada video{object-position:80% 50%}
+  .hero--portada .growth-hero-copy{max-width:29rem}
+}
+@media(max-width:760px){
+  .pag-inicio .hero--portada{display:block;min-height:0;padding:clamp(250px,37svh,330px) 0 2.25rem}
+  .portada{bottom:auto;height:clamp(300px,45svh,400px)}
+  .portada img,.portada video{object-position:92% 50%}
+  .portada__velo{background:linear-gradient(180deg,rgba(10,25,47,.88) 0%,rgba(10,25,47,.15) 26%,rgba(10,25,47,0) 48%,rgba(10,25,47,.72) 80%,#0A192F 99%)}
+  .hero--portada .growth-hero-copy{max-width:none}
+  .hero--portada .growth-hero-copy .hero-h1{font-size:clamp(2.45rem,11vw,3.6rem);max-width:13ch}
+  .hero--portada .growth-hero-copy .hero__sub{font-size:1.0625rem;line-height:1.55;max-width:40ch;margin-top:.8rem}
+  .hero--portada .growth-hero-copy .hero__actions{margin-top:1.15rem}
+  .hero--portada .growth-hero-copy .eyebrow{margin-bottom:.6rem}
+  .portada-firma{margin-top:1.25rem;padding-right:7.5rem}
+  .portada__pie{top:calc(clamp(300px,45svh,400px) - 128px);bottom:auto;right:1rem}
+  .portada__pie span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .portada-nota-imagen{display:block!important}
+}
+.portada-nota-imagen{display:none;margin-top:.75rem;font-size:.75rem;color:#A9B7C9}
+
+/* Retrato junto al formulario */
+.contacto-retrato{margin:0 0 1.75rem;max-width:270px}
+.contacto-retrato img{display:block;width:100%;height:auto;aspect-ratio:4/4.6;object-fit:cover;object-position:50% 15%;border-radius:18px}
+@media(max-width:900px){.contacto-retrato{max-width:200px}}
+
+/* Cita */
+.growth-fields input[type=date]{width:100%;min-height:50px}
+.growth-fields select:disabled{opacity:.65}
+.cita-aviso{grid-column:1/-1;margin:-.35rem 0 0!important;font-size:.875rem;line-height:1.5;color:#45566B}
+.cita-aviso.es-alerta{color:#9A3412;font-weight:600}
+
+#pedir-cita{scroll-margin-top:96px}
+@media(max-width:1100px) and (min-width:761px){
+  .portada__velo{background:linear-gradient(90deg,#0A192F 0%,rgba(10,25,47,.95) 34%,rgba(10,25,47,.72) 54%,rgba(10,25,47,.12) 80%,rgba(10,25,47,0) 100%),linear-gradient(180deg,rgba(10,25,47,.85) 0%,rgba(10,25,47,0) 20%,rgba(10,25,47,0) 72%,#0A192F 100%)}
+}
+@media(max-width:760px){
+  .portada__velo{background:linear-gradient(180deg,rgba(10,25,47,.94) 0%,rgba(10,25,47,.66) 20%,rgba(10,25,47,0) 40%,rgba(10,25,47,0) 52%,rgba(10,25,47,.74) 80%,#0A192F 99%)}
+}
+@media(max-width:760px) and (max-height:720px){
+  .pag-inicio .hero--portada{padding-top:190px}
+  .portada{height:255px}
+  .portada__pie{top:128px}
+  .hero--portada .growth-hero-copy .hero-h1{font-size:2.3rem}
+  .hero--portada .growth-hero-copy .hero__sub{font-size:1rem}
+}
