@@ -48,7 +48,8 @@ try {
 <link rel="stylesheet" href="assets/css/costa-florida.css?v=1">
 <link rel="stylesheet" href="assets/css/growth.css?v=20261211-salud2">
 <link rel="stylesheet" href="assets/css/premium-2026.css?v=20261211">
-<link rel="stylesheet" href="assets/css/portada-2027.css?v=1">
+<link rel="stylesheet" href="assets/css/portada-2027.css?v=2">
+<link rel="stylesheet" href="assets/css/cita.css?v=1">
 <link rel="preload" href="img/portada-familia-v2.webp" as="image" fetchpriority="high">
 <script>
 /* Inscripción abierta del Mercado de Seguros Médicos: la portada da prioridad a salud
@@ -305,7 +306,7 @@ try {
         <div><label for="home-telefono">Teléfono <span data-phone-hint>(requerido)</span></label><input id="home-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" maxlength="25" required></div>
         <div><label for="home-email">Email <span data-email-hint>(opcional)</span></label><input id="home-email" name="email" type="email" autocomplete="email" maxlength="150"></div>
         <div class="growth-wide"><label for="home-interes">¿Qué te gustaría proteger?</label><select id="home-interes" name="interes"><option value="familia">Mi familia depende de mis ingresos</option><option value="deudas">Tengo hipoteca o deudas</option><option value="legado">Quiero dejar protección a mis seres queridos</option><option value="permanente">Me interesa protección permanente</option><option value="estimado">Quiero entender cuánto seguro podría necesitar</option><option value="orientacion">No sé por dónde empezar</option><option value="salud">Quiero orientación sobre Salud</option><option value="medicare">Quiero orientación sobre Medicare</option><option value="retiro">Quiero orientación sobre Retiro / Anualidades</option></select></div>
-        <div><label for="home-dia">Día de la cita <span>(opcional)</span></label><input id="home-dia" name="dia" type="date"></div>
+        <div><label for="home-dia">Día de la cita <span>(opcional)</span></label><input id="home-dia" name="dia" type="date" data-cita-dia></div>
         <div><label for="home-horario">Hora</label><select id="home-horario" name="horario"><option value="por-acordar">Por acordar</option></select></div>
         <p class="cita-aviso" data-cita-aviso aria-live="polite">William te confirma la cita.</p>
         <div class="growth-wide"><label for="home-postal">Código postal <span>(opcional)</span></label><input id="home-postal" name="postal" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}"></div>
@@ -561,6 +562,7 @@ try {
 <script src="assets/js/sitio.js?v=20261125-premium"></script>
 <script src="assets/js/premium-v2.js?v=20261125" defer></script>
 <script src="assets/js/costa-florida.js?v=1" defer></script>
-<script src="assets/js/portada-2027.js?v=1" defer></script>
+<script src="assets/js/portada-2027.js?v=2" defer></script>
+<script src="assets/js/cita.js?v=1" defer></script>
 </body>
 </html>

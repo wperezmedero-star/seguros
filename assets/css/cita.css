@@ -1,0 +1,7 @@
+/* Cita con día y hora, y casilla de autorización clara (la web usa esquema oscuro; el formulario es blanco). */
+.growth-form{color-scheme:light}
+.growth-consent input[type=checkbox]{flex:none;width:22px;height:22px;accent-color:#0A192F;cursor:pointer}
+.growth-fields input[type=date]{width:100%;min-height:50px}
+.cita-aviso{grid-column:1/-1;margin:-.35rem 0 0!important;font-size:.875rem;line-height:1.5;color:#45566B}
+.cita-aviso.es-alerta{color:#9A3412;font-weight:600}
+#pedir-cita{scroll-margin-top:96px}
