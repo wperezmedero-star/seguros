@@ -39,7 +39,7 @@
     try {
       const body = new FormData(form);
       body.set('nombre', document.getElementById('nombre').value.trim());
-      body.set('subject', `Solicitud ${topic} — ${channel}`);
+      body.set('subject', `Solicitud ${topic} — ${channel} · ${body.get('nombre').replace(/\s+/g, ' ').slice(0, 50)}`);
       body.set('enviado', new Date().toISOString());
       const response = await fetch(form.action, {method:'POST', headers:{Accept:'application/json'}, body, signal:controller.signal, credentials:'omit', cache:'no-store'});
       if (!response.ok) throw new Error('not-accepted');

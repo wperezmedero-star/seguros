@@ -145,7 +145,11 @@
         if (formspree) {
           body = new FormData();
           for (const [key, value] of Object.entries(payload)) body.set(key, String(value));
-          body.set('subject', 'Nueva solicitud de conversación — seguros');
+          // Nombre y cita en el título: Gmail no junta a dos clientes en la misma conversación.
+          const cita = {'por-acordar':'hora por acordar', manana:'por la mañana', tarde:'por la tarde', noche:'por la noche'}[payload.horario]
+            || payload.horario.replace(/ \(\d{4}-\d{2}-\d{2}\)/, '');
+          const nombre = payload.nombre.replace(/\s+/g, ' ').slice(0, 50);
+          body.set('subject', `Nueva solicitud de conversación — seguros · ${nombre} · ${cita}`);
         }
         const response = await fetch(endpoint, formspree
           ? {method:'POST', headers:{Accept:'application/json'}, body, signal:controller.signal, credentials:'omit', cache:'no-store'}

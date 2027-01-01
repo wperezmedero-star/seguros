@@ -1,6 +1,6 @@
 /* Tarjeta de William Pérez Mederos · modo sin conexión.
    Solo guarda archivos públicos de esta tarjeta. Cambie VERSION en cada publicación. */
-const VERSION = 'wp-tarjeta-vida-salud-20261125';
+const VERSION = 'wp-tarjeta-vida-salud-20270101';
 const ROOT = new URL('./', self.location.href).href;
 const ASSETS = [
   '../assets/brand/wp-card-transparent-768.webp',
